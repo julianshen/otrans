@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" width="1000" height="425" role="img" aria-labelledby="title">
+<title id="title">日文直書從右往左逐欄讀取，最後依序合段</title>
+<g font-family="system-ui, PingFang TC, Noto Sans CJK TC, sans-serif">
+<rect x="0" y="0" width="1000" height="425" rx="18" fill="#faf5eb" stroke="none" stroke-width="1"/>
+<rect x="32" y="30" width="8" height="34" rx="3" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="56" y="57" font-size="29" fill="#211e1a" font-weight="750" text-anchor="start">分欄時保留閱讀順序，也保留原框</text>
+<text x="966" y="55" font-size="17" fill="#615950" font-weight="650" text-anchor="end">OTRANS   /   03</text>
+<text x="176" y="114" font-size="23" fill="#211e1a" font-weight="680" text-anchor="middle">①  直書原框</text>
+<text x="507" y="114" font-size="23" fill="#211e1a" font-weight="680" text-anchor="middle">②  找欄與字格</text>
+<text x="837" y="114" font-size="23" fill="#211e1a" font-weight="680" text-anchor="middle">③  依序解碼</text>
+<rect x="62" y="137" width="228" height="225" rx="12" fill="white" stroke="#ccbfac" stroke-width="2"/>
+<text x="242" y="178" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">明</text>
+<text x="242" y="210" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">日</text>
+<text x="242" y="242" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">の</text>
+<text x="242" y="274" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">朝</text>
+<text x="242" y="306" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">に</text>
+<text x="242" y="338" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">は</text>
+<text x="176" y="178" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">駅</text>
+<text x="176" y="210" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">に</text>
+<text x="176" y="242" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">着</text>
+<text x="176" y="274" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">く</text>
+<text x="176" y="306" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">よ</text>
+<text x="110" y="178" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">待</text>
+<text x="110" y="210" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">っ</text>
+<text x="110" y="242" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">て</text>
+<text x="110" y="274" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">て</text>
+<text x="110" y="306" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">ね</text>
+<rect x="392" y="137" width="228" height="225" rx="12" fill="white" stroke="#ccbfac" stroke-width="2"/>
+<rect x="551" y="149" width="42" height="198" rx="4" fill="#ffebe1" stroke="#af351c" stroke-width="1.5"/>
+<path d="M552 184h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M552 216h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M552 248h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M552 280h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M552 312h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="572" y="178" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">明</text>
+<text x="572" y="210" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">日</text>
+<text x="572" y="242" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">の</text>
+<text x="572" y="274" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">朝</text>
+<text x="572" y="306" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">に</text>
+<text x="572" y="338" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">は</text>
+<rect x="485" y="149" width="42" height="166" rx="4" fill="#e1f3ed" stroke="#086b62" stroke-width="1.5"/>
+<path d="M486 184h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M486 216h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M486 248h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M486 280h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="506" y="178" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">駅</text>
+<text x="506" y="210" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">に</text>
+<text x="506" y="242" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">着</text>
+<text x="506" y="274" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">く</text>
+<text x="506" y="306" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">よ</text>
+<rect x="419" y="149" width="42" height="166" rx="4" fill="#e1f3ed" stroke="#086b62" stroke-width="1.5"/>
+<path d="M420 184h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M420 216h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M420 248h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M420 280h40" stroke="#ccbfac" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="440" y="178" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">待</text>
+<text x="440" y="210" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">っ</text>
+<text x="440" y="242" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">て</text>
+<text x="440" y="274" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">て</text>
+<text x="440" y="306" font-size="25" fill="#211e1a" font-weight="620" text-anchor="middle">ね</text>
+<path d="M309 244h62m-9 -7l9 7 -9 7" stroke="#af351c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M638 244h62m-9 -7l9 7 -9 7" stroke="#af351c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="723" y="149" width="234" height="58" rx="9" fill="white" stroke="#ccbfac" stroke-width="1"/>
+<text x="739" y="187" font-size="24" fill="#af351c" font-weight="700" text-anchor="start">1</text>
+<text x="775" y="187" font-size="23" fill="#211e1a" font-weight="600" text-anchor="start">明日の朝には</text>
+<rect x="723" y="219" width="234" height="58" rx="9" fill="white" stroke="#ccbfac" stroke-width="1"/>
+<text x="739" y="257" font-size="24" fill="#086b62" font-weight="700" text-anchor="start">2</text>
+<text x="775" y="257" font-size="23" fill="#211e1a" font-weight="600" text-anchor="start">駅に着くよ</text>
+<rect x="723" y="289" width="234" height="58" rx="9" fill="white" stroke="#ccbfac" stroke-width="1"/>
+<text x="739" y="327" font-size="24" fill="#086b62" font-weight="700" text-anchor="start">3</text>
+<text x="775" y="327" font-size="23" fill="#211e1a" font-weight="600" text-anchor="start">待っててね</text>
+<text x="500" y="399" font-size="21" fill="#615950" font-weight="500" text-anchor="middle">示意只畫三欄。實作會檢查欄距與筆畫，證據不足時沿用原框。</text>
+</g></svg>

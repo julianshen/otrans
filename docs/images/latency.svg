@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 506" width="1000" height="506" role="img" aria-labelledby="title">
+<title id="title">同一批 OCR 輸入在 Ollama 與 MLX 的暖機速度比較</title>
+<g font-family="system-ui, PingFang TC, Noto Sans CJK TC, sans-serif">
+<rect x="0" y="0" width="1000" height="506" rx="18" fill="#faf5eb" stroke="none" stroke-width="1"/>
+<rect x="32" y="30" width="8" height="34" rx="3" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="56" y="57" font-size="29" fill="#211e1a" font-weight="750" text-anchor="start">同一份日文，五個畫面的暖機翻譯時間</text>
+<text x="966" y="55" font-size="17" fill="#615950" font-weight="650" text-anchor="end">OTRANS   /   05</text>
+<rect x="650" y="88" width="19" height="15" rx="2" fill="#615950" stroke="none" stroke-width="1"/>
+<text x="678" y="102" font-size="19" fill="#211e1a" font-weight="500" text-anchor="start">Ollama</text>
+<rect x="820" y="88" width="19" height="15" rx="2" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="847" y="102" font-size="19" fill="#211e1a" font-weight="500" text-anchor="start">MLX</text>
+<path d="M212 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="212" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">0</text>
+<path d="M304 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="304" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">2</text>
+<path d="M396 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="396" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">4</text>
+<path d="M488 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="488" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">6</text>
+<path d="M580 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="580" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">8</text>
+<path d="M672 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="672" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">10</text>
+<path d="M764 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="764" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">12</text>
+<path d="M856 129V445" stroke="#ccbfac" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="856" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="middle">14</text>
+<text x="143" y="121" font-size="18" fill="#615950" font-weight="500" text-anchor="start">秒</text>
+<text x="38" y="166" font-size="22" fill="#211e1a" font-weight="620" text-anchor="start">Kindle 145</text>
+<rect x="212" y="135" width="543.26" height="18" rx="3" fill="#615950" stroke="none" stroke-width="1"/>
+<text x="764.26" y="151" font-size="18" fill="#615950" font-weight="700" text-anchor="start">11.81</text>
+<rect x="212" y="159" width="133.4" height="18" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="354.4" y="175" font-size="18" fill="#086b62" font-weight="700" text-anchor="start">2.90</text>
+<text x="38" y="229" font-size="22" fill="#211e1a" font-weight="620" text-anchor="start">Kindle 146</text>
+<rect x="212" y="198" width="647.68" height="18" rx="3" fill="#615950" stroke="none" stroke-width="1"/>
+<text x="868.68" y="214" font-size="18" fill="#615950" font-weight="700" text-anchor="start">14.08</text>
+<rect x="212" y="222" width="238.74" height="18" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="459.74" y="238" font-size="18" fill="#086b62" font-weight="700" text-anchor="start">5.19</text>
+<text x="38" y="292" font-size="22" fill="#211e1a" font-weight="620" text-anchor="start">Dia 1</text>
+<rect x="212" y="261" width="33.12" height="18" rx="3" fill="#615950" stroke="none" stroke-width="1"/>
+<text x="254.12" y="277" font-size="18" fill="#615950" font-weight="700" text-anchor="start">0.72</text>
+<rect x="212" y="285" width="30.360000000000003" height="18" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="251.36" y="301" font-size="18" fill="#086b62" font-weight="700" text-anchor="start">0.66</text>
+<text x="38" y="355" font-size="22" fill="#211e1a" font-weight="620" text-anchor="start">Dia 2</text>
+<rect x="212" y="324" width="13.799999999999999" height="18" rx="3" fill="#615950" stroke="none" stroke-width="1"/>
+<text x="234.8" y="340" font-size="18" fill="#615950" font-weight="700" text-anchor="start">0.30</text>
+<rect x="212" y="348" width="15.180000000000001" height="18" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="236.18" y="364" font-size="18" fill="#086b62" font-weight="700" text-anchor="start">0.33</text>
+<text x="38" y="418" font-size="22" fill="#211e1a" font-weight="620" text-anchor="start">Dia 4</text>
+<rect x="212" y="387" width="43.239999999999995" height="18" rx="3" fill="#615950" stroke="none" stroke-width="1"/>
+<text x="264.24" y="403" font-size="18" fill="#615950" font-weight="700" text-anchor="start">0.94</text>
+<rect x="212" y="411" width="39.1" height="18" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="260.1" y="427" font-size="18" fill="#086b62" font-weight="700" text-anchor="start">0.85</text>
+<text x="500" y="480" font-size="20" fill="#211e1a" font-weight="500" text-anchor="middle">第二、三輪平均值。只計翻譯，兩個密集長文畫面占了大部分差距。</text>
+</g></svg>

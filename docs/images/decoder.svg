@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 461" width="1000" height="461" role="img" aria-labelledby="title">
+<title id="title">Encoder 共用圖像特徵，Step 與 Swift 交替更新文字候選</title>
+<g font-family="system-ui, PingFang TC, Noto Sans CJK TC, sans-serif">
+<rect x="0" y="0" width="1000" height="461" rx="18" fill="#faf5eb" stroke="none" stroke-width="1"/>
+<rect x="32" y="30" width="8" height="34" rx="3" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="56" y="57" font-size="29" fill="#211e1a" font-weight="750" text-anchor="start">Core ML 每框算一次影像，每步更新文字</text>
+<text x="966" y="55" font-size="17" fill="#615950" font-weight="650" text-anchor="end">OTRANS   /   02</text>
+<rect x="32" y="94" width="243" height="95" rx="12" fill="white" stroke="#ccbfac" stroke-width="1.5"/>
+<text x="153.5" y="132" font-size="23" fill="#211e1a" font-weight="750" text-anchor="middle">裁切與縮放</text>
+<text x="153.5" y="167" font-size="19" fill="#211e1a" font-weight="550" text-anchor="middle">224 × 224</text>
+<path d="M287 143h55m-9 -7l9 7 -9 7" stroke="#615950" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="355" y="94" width="244" height="95" rx="12" fill="white" stroke="#ccbfac" stroke-width="1.5"/>
+<text x="477" y="132" font-size="23" fill="#086b62" font-weight="750" text-anchor="middle">Encoder · FP16</text>
+<text x="477" y="167" font-size="19" fill="#211e1a" font-weight="550" text-anchor="middle">12 層影像編碼</text>
+<path d="M611 143h55m-9 -7l9 7 -9 7" stroke="#615950" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="679" y="94" width="289" height="95" rx="12" fill="white" stroke="#ccbfac" stroke-width="1.5"/>
+<text x="823.5" y="132" font-size="23" fill="#086b62" font-weight="750" text-anchor="middle">共用影像 K / V</text>
+<text x="823.5" y="167" font-size="19" fill="#211e1a" font-weight="550" text-anchor="middle">4 × 197 × 768</text>
+<path d="M823 189V229H476V266m-7 -9l7 9 7 -9" stroke="#086b62" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="647" y="218" font-size="18" fill="#086b62" font-weight="640" text-anchor="middle">每一步都讀取</text>
+<rect x="32" y="280" width="243" height="95" rx="12" fill="white" stroke="#ccbfac" stroke-width="1.5"/>
+<text x="153.5" y="318" font-size="23" fill="#211e1a" font-weight="750" text-anchor="middle">輸入候選與位置</text>
+<text x="153.5" y="353" font-size="19" fill="#211e1a" font-weight="550" text-anchor="middle">token + mask</text>
+<path d="M287 328h55m-9 -7l9 7 -9 7" stroke="#615950" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="355" y="280" width="244" height="95" rx="12" fill="white" stroke="#ccbfac" stroke-width="1.5"/>
+<text x="477" y="318" font-size="23" fill="#af351c" font-weight="750" text-anchor="middle">Step · FP32</text>
+<text x="477" y="353" font-size="19" fill="#211e1a" font-weight="550" text-anchor="middle">2 層文字解碼</text>
+<path d="M611 328h55m-9 -7l9 7 -9 7" stroke="#615950" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="679" y="280" width="289" height="95" rx="12" fill="white" stroke="#ccbfac" stroke-width="1.5"/>
+<text x="823.5" y="318" font-size="23" fill="#af351c" font-weight="750" text-anchor="middle">Swift 選出續寫路徑</text>
+<text x="823.5" y="353" font-size="19" fill="#211e1a" font-weight="550" text-anchor="middle">4 × 6,144 個分數</text>
+<path d="M823 376V419H154V382m-7 9l7 -9 7 9" stroke="#af351c" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="260" y="403" width="458" height="38" rx="0" fill="#faf5eb" stroke="none" stroke-width="1"/>
+<text x="489" y="426" font-size="21" fill="#af351c" font-weight="650" text-anchor="middle">按父候選重排文字 K / V，再讀下一個字</text>
+</g></svg>
