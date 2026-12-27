@@ -1,0 +1,45 @@
+# SwiftPM, Xcode and signed / packaged products
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+/dist/
+*.app/
+*.dSYM/
+*.zip
+*.dmg
+.DS_Store
+
+# Downloaded weights, converted models and local environments
+/Models/
+*.mlmodelc/
+*.mlpackage/
+*.mlmodel
+*.safetensors
+*.onnx
+*.bin
+*.pt
+*.ckpt
+*.gguf
+.venv*/
+__pycache__/
+*.pyc
+
+# Local reading, measurements and proofreading material
+/DIA-*.md
+/KINDLE-*.md
+/JUMP-*.md
+/Benchmarks/*.csv
+/Benchmarks/*.json*
+/private/
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+.env*
+*.p12
+*.pem
+*.mobileprovision
