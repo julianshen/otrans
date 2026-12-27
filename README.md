@@ -1,5 +1,7 @@
 # OTrans
 
+**繁體中文** · [English](README.en.md)
+
 **在 Mac 上看日文漫畫，按 ⇧⌘T 就能原位讀繁中。** 直書從右往左讀，滑鼠可以直接穿過譯文翻頁。截圖、辨識和翻譯都在本機完成。
 
 [**下載 Mac 版 DMG**](https://github.com/julianshen/otrans/releases/download/v1.0.0/OTrans-1.0.0-macos-arm64.dmg) · [其他格式與校驗檔](https://github.com/julianshen/otrans/releases/latest) · [觀看 10 秒示範影片（1080p）](https://github.com/julianshen/otrans/releases/download/v1.0.0/OTrans-Muse-10s.mp4)
@@ -17,7 +19,7 @@
 3. **允許螢幕錄製。** 從「應用程式」開啟 OTrans。按「前往授權」，到「系統設定 → 隱私權與安全性 → 螢幕錄製」或「螢幕與系統音訊錄製」允許 OTrans，再結束並重新開啟。
 4. **試讀一頁。** 讓漫畫視窗位於最前方，等畫面停穩，按 **Shift + Command + T**。螢幕上方選單列會顯示「翻譯中…」。第一次載入模型會久一些。
 
-> 公開版採 ad hoc 簽章，尚未經 Apple 公證。若 macOS 阻擋開啟，請先[核對下載檔](docs/setup.md#核對下載檔)和來源。也可[自行編譯](docs/setup.md#從原始碼建置)。已使用 Apple 翻譯或本機 Ollama 的讀者可略過第 2 步，在設定切換引擎。
+> 公開版採 ad hoc 簽章，尚未經 Apple 公證。若 macOS 阻擋開啟，請先[檢查警告訊息與下載來源](docs/setup.md#安裝時遇到權限提示)。也可[自行編譯](docs/setup.md#從原始碼建置)。已使用 Apple 翻譯或本機 Ollama 的讀者可略過第 2 步，在設定切換引擎。
 
 ## 閱讀時怎麼操作
 

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-labelledby="title">
+<title id="title">Four query heads share one pair of key and value heads</title>
+<g font-family="system-ui, PingFang TC, Noto Sans CJK TC, sans-serif">
+<rect x="0" y="0" width="1000" height="350" rx="18" fill="#faf5eb" stroke="none" stroke-width="1"/>
+<rect x="32" y="30" width="8" height="34" rx="3" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="56" y="57" font-size="29" fill="#211e1a" font-weight="750" text-anchor="start">How 16 query heads share 4 sets of keys and values</text>
+<text x="966" y="55" font-size="17" fill="#615950" font-weight="650" text-anchor="end">OTRANS   /   04</text>
+<text x="35" y="129" font-size="22" fill="#211e1a" font-weight="700" text-anchor="start">Queries</text>
+<text x="35" y="248" font-size="22" fill="#211e1a" font-weight="700" text-anchor="start">Cached K / V</text>
+<rect x="185" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="204" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">1</text>
+<path d="M204 149V170H273V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="231" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="250" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">2</text>
+<path d="M250 149V170H273V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="277" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="296" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">3</text>
+<path d="M296 149V170H273V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="323" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="342" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">4</text>
+<path d="M342 149V170H273V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="185" y="201" width="177" height="67" rx="8" fill="white" stroke="#086b62" stroke-width="2"/>
+<text x="273" y="243" font-size="23" fill="#086b62" font-weight="700" text-anchor="middle">K1   /   V1</text>
+<rect x="385" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="404" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">5</text>
+<path d="M404 149V170H473V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="431" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="450" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">6</text>
+<path d="M450 149V170H473V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="477" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="496" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">7</text>
+<path d="M496 149V170H473V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="523" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="542" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">8</text>
+<path d="M542 149V170H473V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="385" y="201" width="177" height="67" rx="8" fill="white" stroke="#af351c" stroke-width="2"/>
+<text x="473" y="243" font-size="23" fill="#af351c" font-weight="700" text-anchor="middle">K2   /   V2</text>
+<rect x="585" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="604" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">9</text>
+<path d="M604 149V170H673V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="631" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="650" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">10</text>
+<path d="M650 149V170H673V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="677" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="696" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">11</text>
+<path d="M696 149V170H673V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="723" y="95" width="39" height="54" rx="6" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="742" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">12</text>
+<path d="M742 149V170H673V201" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="585" y="201" width="177" height="67" rx="8" fill="white" stroke="#086b62" stroke-width="2"/>
+<text x="673" y="243" font-size="23" fill="#086b62" font-weight="700" text-anchor="middle">K3   /   V3</text>
+<rect x="785" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="804" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">13</text>
+<path d="M804 149V170H873V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="831" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="850" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">14</text>
+<path d="M850 149V170H873V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="877" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="896" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">15</text>
+<path d="M896 149V170H873V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="923" y="95" width="39" height="54" rx="6" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="942" y="129" font-size="18" fill="white" font-weight="650" text-anchor="middle">16</text>
+<path d="M942 149V170H873V201" stroke="#af351c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="785" y="201" width="177" height="67" rx="8" fill="white" stroke="#af351c" stroke-width="2"/>
+<text x="873" y="243" font-size="23" fill="#af351c" font-weight="700" text-anchor="middle">K4   /   V4</text>
+<text x="500" y="317" font-size="20" fill="#615950" font-weight="520" text-anchor="middle">Each head has 128 dimensions. Each step adds one token to the cache.</text>
+</g></svg>

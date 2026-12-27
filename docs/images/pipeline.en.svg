@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 372" width="1000" height="372" role="img" aria-labelledby="title">
+<title id="title">Window capture, OCR, translation and the page cache</title>
+<g font-family="system-ui, PingFang TC, Noto Sans CJK TC, sans-serif">
+<rect x="0" y="0" width="1000" height="372" rx="18" fill="#faf5eb" stroke="none" stroke-width="1"/>
+<rect x="32" y="30" width="8" height="34" rx="3" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="56" y="57" font-size="29" fill="#211e1a" font-weight="750" text-anchor="start">From shortcut to overlay</text>
+<text x="966" y="55" font-size="17" fill="#615950" font-weight="650" text-anchor="end">OTRANS   /   01</text>
+<rect x="32" y="102" width="211" height="146" rx="12" fill="#ffffff" stroke="#ccbfac" stroke-width="1"/>
+<rect x="32" y="102" width="211" height="7" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="137" y="149" font-size="25" fill="#211e1a" font-weight="750" text-anchor="middle">Capture</text>
+<text x="137" y="181" font-size="17" fill="#615950" font-weight="500" text-anchor="middle">ScreenCaptureKit</text>
+<text x="137" y="222" font-size="20" fill="#086b62" font-weight="650" text-anchor="middle">Page pixels</text>
+<path d="M249 177h17m-9 -7l9 7 -9 7" stroke="#615950" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="273" y="102" width="211" height="146" rx="12" fill="#ffffff" stroke="#ccbfac" stroke-width="1"/>
+<rect x="273" y="102" width="211" height="7" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="378" y="149" font-size="25" fill="#211e1a" font-weight="750" text-anchor="middle">Detect and read</text>
+<text x="378" y="181" font-size="17" fill="#615950" font-weight="500" text-anchor="middle">Vision or Manga OCR</text>
+<text x="378" y="222" font-size="20" fill="#086b62" font-weight="650" text-anchor="middle">Text and layout</text>
+<path d="M490 177h17m-9 -7l9 7 -9 7" stroke="#615950" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="514" y="102" width="211" height="146" rx="12" fill="#ffffff" stroke="#ccbfac" stroke-width="1"/>
+<rect x="514" y="102" width="211" height="7" rx="3" fill="#af351c" stroke="none" stroke-width="1"/>
+<text x="619" y="149" font-size="25" fill="#211e1a" font-weight="750" text-anchor="middle">Translate</text>
+<text x="619" y="181" font-size="17" fill="#615950" font-weight="500" text-anchor="middle">MLX or local engine</text>
+<text x="619" y="222" font-size="20" fill="#af351c" font-weight="650" text-anchor="middle">Text in each box</text>
+<path d="M731 177h17m-9 -7l9 7 -9 7" stroke="#615950" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="755" y="102" width="211" height="146" rx="12" fill="#ffffff" stroke="#ccbfac" stroke-width="1"/>
+<rect x="755" y="102" width="211" height="7" rx="3" fill="#086b62" stroke="none" stroke-width="1"/>
+<text x="860" y="149" font-size="25" fill="#211e1a" font-weight="750" text-anchor="middle">Overlay</text>
+<text x="860" y="181" font-size="17" fill="#615950" font-weight="500" text-anchor="middle">AppKit · NSPanel</text>
+<text x="860" y="222" font-size="20" fill="#086b62" font-weight="650" text-anchor="middle">Click-through</text>
+<path d="M137 248V286H860V248" stroke="#086b62" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="324" y="264" width="352" height="43" rx="5" fill="#faf5eb" stroke="none" stroke-width="1"/>
+<text x="500" y="293" font-size="17" fill="#086b62" font-weight="680" text-anchor="middle">Cache hit skips OCR and translation</text>
+<text x="500" y="344" font-size="21" fill="#211e1a" font-weight="500" text-anchor="middle">Both paths check the window and page before displaying text.</text>
+</g></svg>

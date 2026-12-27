@@ -1,5 +1,7 @@
 # OTrans 進階安裝與測試
 
+**繁體中文** · [English](setup.en.md)
+
 [回到快速開始](../README.md) · [實作與實測](how-otrans-works.md)
 
 只用 Apple Vision 和 MLX 時，照快速開始安裝即可。下列指令供想改用其他模型、建置 App 或重現測試的人使用。
@@ -12,6 +14,16 @@
 grep '[.]dmg$' SHA256SUMS | shasum -a 256 -c -
 grep '[.]zip$' SHA256SUMS | shasum -a 256 -c -
 ```
+
+## 安裝時遇到權限提示
+
+[Issue #1](https://github.com/julianshen/otrans/issues/1) 回報安裝模型時接連出現權限問題。回報中沒有附錯誤訊息。另在 Mac mini 上用 Safari 下載 v1.0.0 的 DMG 實測，拖入「應用程式」成功，但 macOS 先後攔下映像檔內的 `Install-MLX.command` 和「應用程式」內的 OTrans，兩次都顯示 Apple 無法驗證檔案。此時還沒進到螢幕錄製授權。請依你看到的訊息判斷。
+
+- **macOS 警告無法驗證開發者或 App。** v1.0.0 公開版使用 ad hoc 簽章，尚未經 Apple 公證。請先核對檔案與下載來源，並參考 [Apple 的開啟 App 安全說明](https://support.apple.com/zh-tw/102445)。校驗碼只能確認檔案與發行版本一致，無法驗證開發者身分。
+- **終端機顯示 `Permission denied`。** 請保持 DMG 掛載，或將整份 ZIP 解壓縮。`Install-MLX.command` 會依序透過兩支腳本取得模型。在安裝工具所在目錄執行 `ls -l Install-MLX.command scripts/fetch-models.sh scripts/fetch-hy-mlx.sh`，檢查三個檔案是否齊全且有執行權限。公開包內三者都有執行權限。模型安裝在個人的資源庫，不需要 `sudo`。
+- **App 能啟動，但讀不到畫面。** 請確認螢幕錄製權限授予的是「應用程式」內的 OTrans，結束並重新開啟。移動 App 或更換簽章後可能需要重新授權。
+
+若仍遇到問題，可在 issue 提供 macOS 版本、DMG 或 ZIP、第一個出錯的檔名及錯誤原文。請遮掉帳號與私人路徑，無需附上漫畫內容。
 
 ## 安裝漫畫專用 OCR
 

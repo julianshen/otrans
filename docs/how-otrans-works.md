@@ -1,5 +1,7 @@
 # 從一頁日文漫畫到原位繁中翻譯｜OTrans 的實作與實測
 
+**繁體中文** · [English](how-otrans-works.en.md)
+
 [安裝 OTrans](../README.md) · [10 秒示範影片](https://github.com/julianshen/otrans/releases/download/v1.0.0/OTrans-Muse-10s.mp4) · [自行建置](setup.md)
 
 試著看下面兩個氣泡。狗在聞地面，男孩喊著要出發。把日文交給翻譯模型之前，程式得先弄清楚哪些字屬於狗、哪一欄先讀，以及「！」應該跟著哪句話走。等中文回來，讀者可能早已翻頁。
