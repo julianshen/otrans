@@ -31,6 +31,14 @@ if LC_ALL=C grep -arlF '/Users/' "$root"; then
     echo "User path in release. Build from a clean directory under /private/tmp." >&2
     exit 1
 fi
-(cd "$stage"; zip -Xqr "$name.zip" "$name"; shasum -a 256 "$name.zip" > SHA256SUMS)
-mv "$stage/$name.zip" "$stage/SHA256SUMS" dist/
-echo "dist/$name.zip"
+(
+    cd "$stage"
+    zip -Xqr "$name.zip" "$name"
+    ln -s /Applications "$name/Applications"
+    hdiutil create -quiet -fs HFS+ -format UDZO -volname "OTrans $version" \
+        -srcfolder "$name" "$name.dmg"
+    hdiutil verify -quiet "$name.dmg"
+    shasum -a 256 "$name.dmg" "$name.zip" > SHA256SUMS
+)
+mv "$stage/$name.dmg" "$stage/$name.zip" "$stage/SHA256SUMS" dist/
+echo "dist/$name.dmg and dist/$name.zip"

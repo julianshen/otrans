@@ -4,16 +4,22 @@
 
 ## 安裝公開版
 
-1. 在 macOS 14 以上下載 [最新 Release](https://github.com/julianshen/otrans/releases/latest) 的 macOS arm64 ZIP，解壓縮後保留整個資料夾。可在下載目錄執行 `shasum -a 256 -c SHA256SUMS`，需一併下載校驗檔。
-2. **雙擊 `Install-MLX.command`** 或在解壓目錄執行 `./Install-MLX.command`，下載並核對約 1 GB 的 Hy-MT3 1.8B 4-bit。預設翻譯引擎為 MLX Swift。使用 Apple 翻譯或已安裝的本機 Ollama 可略過下載，啟動後請在設定選擇引擎。
-3. 將 `OTrans.app` 放入「應用程式」再開啟。公開版採 ad hoc 簽章，未經 Apple 公證，macOS 可能阻擋啟動。若有疑慮可從下方原始碼自行編譯。
+1. 使用 Apple Silicon Mac 和 macOS 14 以上版本，下載 [最新 Release](https://github.com/julianshen/otrans/releases/latest) 的 **OTrans-1.0.0-macos-arm64.dmg**。如需校驗，請將 `SHA256SUMS` 一併下載，在下載目錄執行 `grep '[.]dmg$' SHA256SUMS | shasum -a 256 -c -`。另提供 ZIP，請解壓後保留整個資料夾。
+2. 打開 DMG，將 **OTrans.app** 拖到 **Applications（應用程式）**。公開版採 ad hoc 簽章，未經 Apple 公證，macOS 可能阻擋啟動。若有疑慮可從下方原始碼自行編譯。
+3. 在磁碟映像或解壓目錄雙擊 **Install-MLX.command**，下載並核對約 1 GB 的 Hy-MT3 1.8B 4-bit。已有相同版本會自動驗證並略過下載。完成後退出磁碟映像，從「應用程式」啟動 OTrans。使用 Apple 翻譯或已安裝的本機 Ollama 可略過下載，啟動後請在設定選擇引擎。
 4. 在選單列設定中點「前往授權」，於「系統設定 → 隱私權與安全性 → 螢幕錄製」或「螢幕與系統音訊錄製」允許 OTrans，依提示結束並重開。切回漫畫按 **⇧⌘T**。按第二次可取消或隱藏。若瀏覽器快捷鍵衝突，可在設定更改，例如 ⌥⌘J。
 
 **公開版不含權重**。未加裝漫畫模型時使用 Apple Vision，搭配 MLX 不需 Python、Xcode 或 Ollama。模型安裝到 `~/Library/Application Support/OTrans/Models/`，毋須修改 App。網路僅用於取得軟體、套件及模型，安裝完成後可離線閱讀。
 
+## 跨氣泡合句翻譯
+
+在「設定 → 本機翻譯」選 MLX，可切換「跨氣泡合句翻譯（實驗）」。這個版本預設開啟，儲存設定會清除舊頁面快取。它與 OCR 引擎分開控制，使用「Manga 混合」時可以先拆開相連的氣泡，再判斷哪些話需要一起翻。
+
+OTrans 根據閱讀順序、相對位置、說話者線索和日文句尾，將同頁相鄰的兩到三框送成一句。把整句繁中譯文依標點、詞界與原譯文的對應位置切開後，每個片段回到原有框位和方向。其他對話沿用原本的整頁結果。合句多一次本機推論，切點不可靠時保留逐框翻譯。若整頁只有一組，會先合句，必要時才逐框重試。中文與日文語序不同，斷詞仍可能不自然。關閉這個選項即可使用先前的逐框方式。
+
 ## 安裝漫畫專用 OCR
 
-請先閱讀[各模型使用及再散布條件](MODEL-LICENSES.md)。在裝有完整 Xcode 和 [uv](https://docs.astral.sh/uv/) 的 Mac，結束 OTrans，於解壓目錄執行下列命令。請預留數 GB 空間給模型、下載快取及轉換環境。
+請先閱讀[各模型使用及再散布條件](MODEL-LICENSES.md)。在裝有完整 Xcode 和 [uv](https://docs.astral.sh/uv/) 的 Mac，結束 OTrans，於磁碟映像或解壓目錄執行下列命令。請預留數 GB 空間給模型、下載快取及轉換環境。
 
 ```sh
 ./scripts/fetch-models.sh --install
@@ -37,7 +43,7 @@ cd otrans
 open dist/OTrans.app
 ```
 
-省略 `--install` 會將模型放入專案的 `Models/`，由打包腳本複製到個人使用的 App。App 優先使用內建的同一組模型。若需自有簽章，可執行 `CODE_SIGN_IDENTITY="Apple Development" ./scripts/build-app.sh`。簽章或安裝路徑變動可能需要重新授權。建立無模型的公開 ZIP 則在乾淨的 `/private/tmp` 工作目錄執行 `./scripts/package-release.sh`。
+省略 `--install` 會將模型放入專案的 `Models/`，由打包腳本複製到個人使用的 App。App 優先使用內建的同一組模型。若需自有簽章，可執行 `CODE_SIGN_IDENTITY="Apple Development" ./scripts/build-app.sh`。簽章或安裝路徑變動可能需要重新授權。建立無模型的公開 DMG 和 ZIP 則在乾淨的 `/private/tmp` 工作目錄執行 `./scripts/package-release.sh`。
 
 ## 閱讀與隱私
 
@@ -53,6 +59,8 @@ open dist/OTrans.app
 ## 辨識與翻譯
 
 Manga OCR 使用 Core ML 先偵測文字位置，再依方向及欄位讀字。PaddleOCR 只複核部分低信心欄位。「Manga + 氣泡」另用分割及人物關聯，人物編號僅在同頁有效。手寫字、小字和複雜背景仍可能漏辨。
+
+「Manga 混合」是[另行安裝的實驗選項](scripts/coreml/README.md#ogkalu-偵測器實驗)。CTD 仍先跑，沒有框、直書信心偏低或疑似兩泡合併時，才呼叫本機 ogkalu 複核。拆框要求兩個氣泡各自支持文字位置，補框需要兩種裁切讀出相同文字。載入或推論失敗時沿用 CTD。預設的 Manga OCR 不會啟動這個模型。
 
 Hy-MT3 會檢查末句的一般否定、義務、禁止與不必做的語氣，避免前一句的「不」掩蓋漏譯。日文和中文各只有一個可對應的稱謂時，可在同頁和後續頁面沿用片假名譯名。只在目前閱讀視窗記憶，換書時可選「清除快取與人名」。若初譯漏掉已標示的專名或語氣矛盾，單框也能使用背景提示重譯。每頁共用一次最多八框的背景請求，候選仍須通過人稱、數字、疑問、譯名及語氣等檢查。首個譯名仍可能有誤，疑問、引文和部分雙重否定會略過語氣判斷。
 

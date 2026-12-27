@@ -26,6 +26,11 @@ if [[ ${OTRANS_EXTERNAL_MODELS:-0} != 1 ]]; then
             install -m 644 Models/MangaOCR/paddle.json "$ocr/"
         fi
     fi
+    if [[ ${OTRANS_INCLUDE_OGKALU:-0} == 1 ]]; then
+        test -s Models/Experimental/Ogkalu.mlmodelc/coremldata.bin
+        mkdir -p "$app/Contents/Resources/Experimental"
+        cp -R Models/Experimental/Ogkalu.mlmodelc "$app/Contents/Resources/Experimental/"
+    fi
     manifest="$PWD/scripts/hy-mlx.sha256"
     weights="Models/Hy-MT3-1.8B-4bit"
     if [[ -d "$weights" ]]; then
@@ -44,6 +49,9 @@ for resource in "$bin"/{mlx-swift_Cmlx,swift-crypto_Crypto,swift-transformers_Hu
 done
 install -m 755 "$bin/OTrans" "$app/Contents/MacOS/OTrans"
 install -m 644 Info.plist "$app/Contents/Info.plist"
+mkdir "$stage/OTrans.iconset"
+swift scripts/app-icon.swift "$stage/OTrans.iconset"
+iconutil -c icns "$stage/OTrans.iconset" -o "$app/Contents/Resources/OTrans.icns"
 if [[ ${OTRANS_EXTERNAL_MODELS:-0} == 1 ]]; then
     strip -S "$app/Contents/MacOS/OTrans"
 fi

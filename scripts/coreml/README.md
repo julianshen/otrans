@@ -55,3 +55,32 @@ scripts/coreml/export-paddle.sh /path/to/PP-OCRv6_small_rec_safetensors
 以 CPU、FP32 驗證四組合成日文。Core ML 與 Torch 的 CTC 解碼需一致，最大信心分數差需小於等於 0.01。coremltools 9 對此 Torch 版本有未經測試警告，匯出只保證固定形狀 1 × 3 × 48 × 960。CTC 最大值與索引由模型輸出，Swift 端合併連續重複字碼、移除空白。使用字典原始順序，索引 0 為 blank。每次最多 20 個字格，更長欄位分段辨識。
 
 將匯出目錄內的 `PaddleSmall.mlmodelc` 和 `paddle.json` 放入 `Models/MangaOCR`，執行 `swift test --filter PaddleSmallTests`，確認實際推論測試沒有跳過。兩個檔案齊備時 `scripts/build-app.sh` 才會打包這個選用模型。
+
+## ogkalu 偵測器實驗
+
+在專案根目錄執行。使用 Apple Silicon、Xcode、Metal Toolchain 和 uv。需先準備一般 Manga OCR 及 MLX 模型。實驗檔只放在 `Models/Experimental/`，不會變更 App 設定或覆蓋現有 Detector。
+
+```sh
+./scripts/fetch-models.sh
+./scripts/coreml/export-ogkalu.sh
+OTRANS_OGKALU_E2E=1 swift test -c release --filter OgkaluTests
+```
+
+可指定 `OTRANS_OGKALU_SOURCE` 為已備妥三個檔案的絕對路徑。轉換採用 [ogkalu 固定版本](https://huggingface.co/ogkalu/comic-text-and-bubble-detector/tree/16e8a622f91fabc6b5b65c96d32d1183f8843546) 的 safetensors、config.json 和 preprocessor_config.json，先核對 SHA-256。固定 640 × 640 預算錨框，以 FP32 匯出 300 組 sigmoid 分數與中心寬高。合成圖會雙向比對 PyTorch 和 Core ML 的高分框，檢查類別、分數與座標。coremltools 9 對 torch 2.8 有未驗證版本警告。
+
+### 啟用 CTD 混合模式
+
+轉換成功後在根目錄建立獨立的本機 App。先結束原本執行的 OTrans，兩者共用設定和快捷鍵。打開新 App 後，於「設定 → 日文辨識」選擇「Manga 混合」，按「測試 OCR」確認兩組模型可載入，再儲存。切回「Manga OCR」即可停用。公開發行模式不會打包模型。
+
+```sh
+OTRANS_INCLUDE_OGKALU=1 OTRANS_APP_DEST="$PWD/dist/Hybrid/OTrans.app" ./scripts/build-app.sh
+open dist/Hybrid/OTrans.app
+```
+
+也可將編譯好的 `Ogkalu.mlmodelc` 整個目錄安裝至 `~/Library/Application Support/OTrans/Models/Experimental/`，再重新啟動含混合功能的 App。只有在一般 Manga OCR 與該模型均可用時才列出選項。混合模式每頁最多啟動一次輔助偵測，各試兩次拆框與補漏。首次推論含模型載入。使用者明確按下「測試 OCR」時也會載入模型。
+
+### 單獨比較兩個偵測器
+
+Swift 測試預設產生兩個日文氣泡。另可設定 `OTRANS_COMPARE_IMAGE` 為自備圖片的絕對路徑進行單圖比較。原版和新版以 ABBA 順序執行，輸出原始框數、辨識框數、偵測秒數、含偵測的 OCR 秒數與 MLX 翻譯秒數。測試不輸出圖文。比較時仍需載入原偵測器以便對照，新版推論不使用它的預測。
+
+實測結果見 原始碼目錄的 `Benchmarks/Ogkalu.md`。

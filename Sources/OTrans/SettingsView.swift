@@ -88,13 +88,14 @@ struct SettingsView: View {
                         ForEach(OCREngine.allCases.filter(\.available), id: \.self) { item in
                             Text(item.title + (item == .defaultEngine ? "（預設）" : "")).tag(item)
                         }
-                    }.pickerStyle(.segmented)
+                    }.pickerStyle(.menu)
                     if !MangaOCR.installed {
                         Text("可依 README 安裝 Manga OCR，安裝後請重新啟動。")
                             .font(.callout).foregroundStyle(.secondary)
                     } else if draft.ocr != .vision {
                         HStack {
-                            Text(draft.ocr == .mangaScene ? "實驗版，加入氣泡分割與說話者判斷。" : "Swift ＋ Core ML，首次載入需要幾秒。")
+                            Text(draft.ocr == .mangaHybrid ? "CTD 低信心或疑似合框時，才用 ogkalu 複核。" :
+                                 draft.ocr == .mangaScene ? "實驗版，加入氣泡分割與說話者判斷。" : "Swift ＋ Core ML，首次載入需要幾秒。")
                                 .font(.callout).foregroundStyle(.secondary)
                             Spacer()
                             Button(checking ? "檢查中…" : "測試 OCR") {
@@ -103,7 +104,7 @@ struct SettingsView: View {
                                 Task {
                                     defer { checking = false }
                                     do {
-                                        try await MangaOCR.shared.verify(scene: draft.ocr == .mangaScene)
+                                        try await MangaOCR.shared.verify(scene: draft.ocr == .mangaScene, hybrid: draft.ocr == .mangaHybrid)
                                         ocrFeedback = "Core ML 偵測器與 Manga OCR 已載入。"
                                     } catch { ocrFeedback = error.localizedDescription }
                                 }
@@ -132,6 +133,9 @@ struct SettingsView: View {
                     if draft.engine == .mlx {
                         LabeledContent("翻譯模型", value: "Hy-MT3 1.8B · 4-bit")
                         Text("直接在這台 Mac 上翻譯，不需啟動 Ollama。首次載入約 1 GB 的模型。")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Toggle("跨氣泡合句翻譯（實驗）", isOn: $draft.groupSentences)
+                        Text("將同一句話一起翻譯，譯文仍各自顯示在原來的氣泡裡。")
                             .font(.caption).foregroundStyle(.secondary)
                         Button(checking ? "測試中…" : "測試本機翻譯") {
                             checking = true

@@ -1,6 +1,6 @@
 # 模型來源與散布範圍
 
-OTrans 的 Git 儲存庫與公開 ZIP 均不含模型、詞表、轉換後的 Core ML 權重或第三方漫畫。下載工具直接向原發布者取檔。個人建置的 App 可能含本機權重，請勿直接當成公開版上傳。以下記錄目前固定版本的授權依據，外部發行時請依實際使用情境重新確認。
+OTrans 的 Git 儲存庫與公開 DMG 和 ZIP 均不含模型、詞表、轉換後的 Core ML 權重或第三方漫畫。下載工具直接向原發布者取檔。個人建置的 App 可能含本機權重，請勿直接當成公開版上傳。以下記錄目前固定版本的授權依據，外部發行時請依實際使用情境重新確認。
 
 | 模型 | 上游條件與處理 |
 | --- | --- |
@@ -17,6 +17,6 @@ OTrans 的 Git 儲存庫與公開 ZIP 均不含模型、詞表、轉換後的 Co
 
 [轉換流程與版本](scripts/coreml/README.md)列有來源及轉換差異。Release 的 ThirdParty 目錄附 Swift 相依套件及內含元件的授權檔，這些條款各自適用於對應元件。此清單未替 OTrans 原始碼指定開源授權。
 
-## 尚未採用的候選
+## 僅供本機測試的候選
 
-[ogkalu/comic-text-and-bubble-detector](https://huggingface.co/ogkalu/comic-text-and-bubble-detector) 的模型卡標示 Apache-2.0，RT-DETR-v2 可分類氣泡、氣泡內文字和氣泡外文字。現有 MangaDetector 依賴區塊與文字行機率圖，替換前需另做直書方向和欄位分割測試。[Manga OCR ONNX](https://huggingface.co/onnx-community/manga-ocr-base-ONNX) 是現有辨識器的另一種格式。兩者都未納入安裝程式。
+[ogkalu/comic-text-and-bubble-detector](https://huggingface.co/ogkalu/comic-text-and-bubble-detector) 的模型卡標示 Apache-2.0，RT-DETR-v2 可分類氣泡、氣泡內文字和氣泡外文字。可另行執行 [Core ML 實驗](scripts/coreml/README.md#ogkalu-偵測器實驗)，由上游取得固定版本權重。App 預設仍使用原偵測器。混合模式可選擇在本機載入 ogkalu，私用打包需明確指定 `OTRANS_INCLUDE_OGKALU=1`。[Manga OCR ONNX](https://huggingface.co/onnx-community/manga-ocr-base-ONNX) 是現有辨識器的另一種格式。兩者都未納入預設安裝與公開發行包。

@@ -18,6 +18,7 @@ public struct Dialogue: Codable {
     var clause: String?
     public internal(set) var speakerCue: SpeakerCue = .unknown
     public internal(set) var usedSpeakerContext = false
+    public internal(set) var translationGroup: Int?
     public internal(set) var panelID: Int?
     public internal(set) var bubbleID: Int?
     public internal(set) var characterID: Int?

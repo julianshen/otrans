@@ -2,7 +2,7 @@ import Foundation
 
 /// Work on translation input only. No speaker or subject survives a page turn.
 enum SentenceContext {
-    private static func nearby(_ first: Dialogue, _ second: Dialogue) -> Bool {
+    static func nearby(_ first: Dialogue, _ second: Dialogue) -> Bool {
         if let p = first.panelID, let q = second.panelID, p != q { return false }
         guard !second.speakerCue.breaksContext, first.vertical == second.vertical,
             !first.isSoundEffect, !second.isSoundEffect,

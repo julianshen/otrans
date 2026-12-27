@@ -113,7 +113,17 @@ public actor HyMLX {
         guard result.first?.text.contains("謝") == true else { throw HyError.incompatible }
     }
 
-    public func translate(_ original: [Dialogue], names: ReadingNames = ReadingNames()) async throws -> [Dialogue] {
+    public func translate(_ original: [Dialogue], names: ReadingNames = ReadingNames(),
+                          groupSentences: Bool = true) async throws -> [Dialogue] {
+        if groupSentences {
+            return try await SentenceTranslation.translate(original) { rows in
+                try await self.translatePage(rows, names: names)
+            }
+        }
+        return try await translatePage(original, names: names)
+    }
+
+    private func translatePage(_ original: [Dialogue], names: ReadingNames) async throws -> [Dialogue] {
         let model = try await loaded()
         try Task.checkCancellation()
         return try await Ollama.translateHy(original, names: names) { prompt, limit in

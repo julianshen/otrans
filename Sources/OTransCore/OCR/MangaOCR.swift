@@ -2,12 +2,13 @@ import CoreML
 import Foundation
 
 public enum OCREngine: String, Codable, CaseIterable {
-    case manga, mangaScene, vision
+    case manga, mangaHybrid, mangaScene, vision
     public static var defaultEngine: Self { MangaOCR.installed ? .manga : .vision }
     public var available: Bool {
         switch self {
         case .vision: return true
         case .manga: return MangaOCR.installed
+        case .mangaHybrid: return MangaOCR.installed && OgkaluDetector.installed
         case .mangaScene: return MangaOCR.installed && MangaOCR.sceneInstalled
         }
     }
@@ -15,7 +16,8 @@ public enum OCREngine: String, Codable, CaseIterable {
     public var resolved: Self { available ? self : Self.defaultEngine }
 
     public var title: String {
-        self == .vision ? "Apple Vision" : self == .mangaScene ? "Manga + 氣泡" : "Manga OCR"
+        if self == .mangaHybrid { return "Manga 混合" }
+        return self == .vision ? "Apple Vision" : self == .mangaScene ? "Manga + 氣泡" : "Manga OCR"
     }
 
     public func recognize(_ image: CGImage, scale: CGFloat = 1, knownNames: Set<String> = [])
@@ -25,9 +27,10 @@ public enum OCREngine: String, Codable, CaseIterable {
         try Task.checkCancellation()
         switch self {
         case .vision: return try JapaneseOCR.recognize(image, scale: scale, knownNames: knownNames)
-        case .manga, .mangaScene:
+        case .manga, .mangaScene, .mangaHybrid:
             return try await MangaOCR.shared.recognize(
-                image, scale: scale, scene: self == .mangaScene, knownNames: knownNames)
+                image, scale: scale, scene: self == .mangaScene, hybrid: self == .mangaHybrid,
+                knownNames: knownNames)
         }
     }
 }
@@ -89,6 +92,13 @@ public actor MangaOCR {
     }
     private var models: Models?
     private var paddle: PaddleSmall?
+    private var auxiliary: OgkaluDetector?
+    private func auxiliaryDetector() throws -> OgkaluDetector {
+        if let auxiliary { return auxiliary }
+        let result = try OgkaluDetector()
+        auxiliary = result
+        return result
+    }
 
     private func secondRead(_ line: MangaReading, cells: PaddleSmall.Cells, page: MangaImage) throws -> MangaReading {
         if paddle == nil { paddle = try PaddleSmall(root: Self.root) }
@@ -126,19 +136,26 @@ public actor MangaOCR {
         models = nil
         visual = nil
         paddle = nil
+        auxiliary = nil
     }
-    public func verify(scene: Bool = false) throws {
+    public func verify(scene: Bool = false, hybrid: Bool = false) throws {
         _ = try loaded()
         if scene { _ = try visualModels() }
+        if hybrid { _ = try auxiliaryDetector() }
     }
 
-    func recognize(_ image: CGImage, scale: CGFloat, scene: Bool = false, knownNames: Set<String> = []) async throws
+    // A/B tests may replace only the proposals. All OCR and recovery passes stay identical.
+    func recognize(
+        _ image: CGImage, scale: CGFloat, scene: Bool = false, hybrid: Bool = false,
+        knownNames: Set<String> = [], audit: ((HybridDetection.Report) -> Void)? = nil,
+        detect: ((MangaImage, MangaDetector) throws -> [MangaDetector.Block])? = nil
+    ) async throws
         -> [Dialogue]
     {
         try Task.checkCancellation()
         let engine = try loaded()
         let page = try MangaImage(image)
-        let blocks = try engine.detector.detect(page)
+        let blocks = try detect?(page, engine.detector) ?? engine.detector.detect(page)
         let layout: MangaScene?
         if scene {
             let pair = try visualModels()
@@ -147,7 +164,9 @@ public actor MangaOCR {
             visual = nil
             layout = nil
         }
+        if !hybrid { auxiliary = nil }
         var regions = [Region]()
+        var suspects = [MangaRect]()
         var retries = 0
         var uncertainEffects = [MangaRect]()
         var subtitleChecks = 0
@@ -209,6 +228,7 @@ public actor MangaOCR {
             }
             let pad = max(2, Int((Double(min(r.w, r.h)) * 0.06).rounded(.toNearestOrEven)))
             let initial = try autoreleasepool { try engine.decoder.read(page, box: r, margin: pad) }
+            if hybrid, HybridDetection.suspect(block, reading: initial, page: page) { suspects.append(r) }
             if initial.hasPunctuationHypothesis, CandidateContext.onlyDots(r, page: page) { continue }
             if retries < 4,
                 let repeated = try MangaEffects.repetition(
@@ -284,6 +304,13 @@ public actor MangaOCR {
         }
         try Task.checkCancellation()
         let size = CGSize(width: image.width, height: image.height)
+        if hybrid {
+            let report = try HybridDetection.review(
+                regions: &regions, suspects: suspects, blocks: blocks, page: page, scale: scale,
+                predict: { try self.auxiliaryDetector().predict(page) },
+                read: { try engine.decoder.read(page, box: $0, margin: $1) })
+            audit?(report)
+        }
         regions = CandidateContext.resolve(regions, knownNames: knownNames)
         var groups = try Self.dialogues(regions, size: size, scale: scale)
         let supplemental = try MangaEffects.scan(page, excluding: blocks.map(\.box))

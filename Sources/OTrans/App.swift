@@ -75,6 +75,12 @@ struct Preferences: Codable {
         set { translationEngine = newValue }
     }
 
+    private var sentenceGrouping: Bool?
+    var groupSentences: Bool {
+        get { sentenceGrouping ?? true }
+        set { sentenceGrouping = newValue }
+    }
+
     private var turnAction: PageTurnAction?
     var pageAction: PageTurnAction {
         get { turnAction ?? .dismiss }
@@ -124,7 +130,9 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
                     try await HyMLX.shared.verify()
                     print("MLX Hy-MT3 1.8B 4-bit OK")
                     if MangaOCR.installed {
-                        try await MangaOCR.shared.verify(scene: MangaOCR.sceneInstalled)
+                        let hybrid = OCREngine.mangaHybrid.available
+                        try await MangaOCR.shared.verify(scene: MangaOCR.sceneInstalled, hybrid: hybrid)
+                        if hybrid { print("CTD + ogkalu OK") }
                     }
                     print("OCR default: " + OCREngine.defaultEngine.title)
                     exit(EXIT_SUCCESS)
@@ -297,7 +305,8 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
                         let client = try Ollama(settings: preferences.ollamaSettings())
                         groups = try await client.translate(text, names: learned)
                     case .mlx:
-                        groups = try await HyMLX.shared.translate(text, names: learned)
+                        groups = try await HyMLX.shared.translate(
+                            text, names: learned, groupSentences: preferences.groupSentences)
                     case .apple:
                         guard #available(macOS 15, *) else { throw Message("Apple 翻譯需要 macOS 15 以上。") }
                         groups = try await apple.translate(text, names: learned)

@@ -20,6 +20,9 @@ struct MangaDetector {
     struct Block {
         let box: MangaRect
         let vertical: Bool
+        // A line-mask supplement has no block probability.
+        var score: Float? = nil
+        var staggered = false
     }
     struct Component {
         let box: MangaRect
@@ -92,7 +95,7 @@ struct MangaDetector {
         }
     }
 
-    private func proposals(_ blocks: MLMultiArray) -> [MangaRect] {
+    private func proposals(_ blocks: MLMultiArray) -> [(Float, MangaRect)] {
         let p = blocks.dataPointer.assumingMemoryBound(to: Float.self)
         var candidates = [(Float, CGRect)]()
         for i in 0..<64512 {
@@ -108,9 +111,9 @@ struct MangaDetector {
                         height: CGFloat(a[3]))
                 ))
         }
-        var kept = [CGRect]()
-        for (_, r) in candidates.sorted(by: { $0.0 > $1.0 }) {
-            if kept.contains(where: { other in
+        var kept = [(Float, CGRect)]()
+        for (score, r) in candidates.sorted(by: { $0.0 > $1.0 }) {
+            if kept.contains(where: { _, other in
                 let shared = r.intersection(other)
                 guard !shared.isNull else { return false }
                 let area = shared.width * shared.height
@@ -118,12 +121,12 @@ struct MangaDetector {
             }) {
                 continue
             }
-            kept.append(r)
+            kept.append((score, r))
             if kept.count == 64 { break }
         }
         func rounded(_ n: CGFloat) -> Int { Int(n.rounded(.toNearestOrEven)) }
-        return kept.map {
-            MangaRect(x: rounded($0.minX), y: rounded($0.minY), w: rounded($0.width), h: rounded($0.height))
+        return kept.map { score, r in
+            (score, MangaRect(x: rounded(r.minX), y: rounded(r.minY), w: rounded(r.width), h: rounded(r.height)))
         }
     }
 
@@ -135,7 +138,8 @@ struct MangaDetector {
         let h = max(1, rounded(Double(crop.h) * ratio))
         let tensor = try page.tensor(crop, w: w, h: h, detector: true)
         let result = try model.prediction(from: MLDictionaryFeatureProvider(dictionary: ["images": tensor]))
-        var boxes = proposals(try result.tensor("blocks", [1, 64512, 7]))
+        let scored = proposals(try result.tensor("blocks", [1, 64512, 7]))
+        var boxes = scored.map { $0.1 }
         let lines = try result.tensor("lines", [1, 1, 1024, 1024])
         defer { withExtendedLifetime(lines) {} }
         let p = lines.dataPointer.assumingMemoryBound(to: Float.self)
@@ -143,11 +147,12 @@ struct MangaDetector {
             Self.components(p, stride: 1024, in: MangaRect(x: 0, y: 0, w: w, h: h), threshold: 0.45),
             boxes: &boxes)
         var groups = [Block]()
-        for b in boxes {
+        for (index, b) in boxes.enumerated() {
             let r = b.clipped(to: w, h)
             guard min(r.w, r.h) >= 7 else { continue }
             var direction = 0
-            for c in Self.components(p, stride: 1024, in: r, threshold: 0.3) {
+            let lines = Self.components(p, stride: 1024, in: r, threshold: 0.3)
+            for c in lines {
                 if max(c.box.w, c.box.h) * 10 >= 14 * min(c.box.w, c.box.h) {
                     direction += c.box.h > c.box.w ? c.count : -c.count
                 }
@@ -159,7 +164,11 @@ struct MangaDetector {
                 x: x + crop.x, y: y, w: rounded(Double(r.right) / ratio) - x,
                 h: rounded(Double(r.bottom) / ratio) - y
             ).clipped(to: page.width, page.height)
-            if min(box.w, box.h) > 0 && page.visible(box) { groups.append(Block(box: box, vertical: vertical)) }
+            if min(box.w, box.h) > 0 && page.visible(box) {
+                groups.append(Block(box: box, vertical: vertical,
+                    score: index < scored.count ? scored[index].0 : nil,
+                    staggered: vertical && HybridDetection.staggered(lines, in: r)))
+            }
         }
         return groups
     }

@@ -43,3 +43,6 @@ __pycache__/
 *.p12
 *.pem
 *.mobileprovision
+
+# Aggregate detector timings and manual counts only
+!/Benchmarks/ogkalu-results.csv
